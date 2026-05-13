@@ -1,0 +1,77 @@
+# =========================================================
+# portfolio.template.yaml — schema reference for portfolio.yaml
+# Edit a copy named "portfolio.yaml" (created by /init-portfolio).
+# All prices in IDR. 1 lot = 100 shares.
+# Dates in DD-MM-YYYY.
+# =========================================================
+
+meta:
+  owner: "Fauzi"
+  base_currency: "IDR"
+  mandate: "moderate-growth-dividend-optimized"
+  target_annual_return_pct: 18           # 15–20% target band, midpoint
+  max_positions: 15
+  min_positions: 10
+  default_stop_loss_pct: -10
+  rebalance_cadence: "monthly"
+  created_at: "DD-MM-YYYY"
+  last_updated: "DD-MM-YYYY"
+
+cash:
+  idle_idr: 0                            # cash sitting in RDN, ready to deploy
+  reserved_idr: 0                        # earmarked for pending orders / next dip
+  total_dividend_received_ytd: 0
+
+holdings:
+  - ticker: "BBCA"                       # IDX ticker (no .JK suffix; commands append it for Yahoo)
+    sector: "Banks"
+    lots: 10                             # 10 lots = 1000 shares
+    avg_price: 9500                      # IDR per share
+    current_price: null                  # filled by snapshot
+    buy_date: "15-01-2025"
+    thesis: "Core compounder, ROE > 20%, dividend grower"
+    stop_loss: 8550                      # absolute price; null = use default_stop_loss_pct
+    target_price: 12000
+    conviction: 5                        # 1–5; see CLAUDE.md
+    dividend_yield_pct: null             # filled by snapshot (trailing 12m)
+    last_dividend_date: null             # cum-date of latest dividend received
+    last_dividend_per_share: null
+    total_dividend_received: 0           # IDR, lifetime on this position
+    notes: ""                            # free-form, edited by user or Claude
+
+  # Example second holding (delete in real portfolio.yaml)
+  - ticker: "TLKM"
+    sector: "Telecom"
+    lots: 20
+    avg_price: 3800
+    current_price: null
+    buy_date: "10-03-2025"
+    thesis: "High dividend payout, defensive cash cow"
+    stop_loss: null
+    target_price: 4500
+    conviction: 4
+    dividend_yield_pct: null
+    last_dividend_date: null
+    last_dividend_per_share: null
+    total_dividend_received: 0
+    notes: ""
+
+# Optional: tickers you're watching but don't own yet
+watchlist:
+  - ticker: "BMRI"
+    reason: "Waiting for pullback to Rp 6.000 support"
+    trigger_price: 6000
+    added_on: "DD-MM-YYYY"
+
+# Optional: closed positions for P&L history
+closed_positions: [ ]
+# Example:
+#   - ticker: "ADRO"
+#     lots: 10
+#     avg_buy_price: 2800
+#     avg_sell_price: 3200
+#     buy_date: "01-02-2025"
+#     sell_date: "20-04-2025"
+#     dividend_received: 150000
+#     realized_pnl: 415000
+#     reason: "Hit target, commodity cycle peaking"
