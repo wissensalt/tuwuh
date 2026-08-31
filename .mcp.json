@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "tradingview": {
+      "command": "node",
+      "args": [
+        "./tools/tradingview-mcp/src/server.js"
+      ]
+    }
+  }
+}

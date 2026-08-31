@@ -1,7 +1,7 @@
 ---
 description: Ask the AI fund manager what to do with a specific ticker (or the whole portfolio if no arg)
 argument-hint: [ TICKER ]
-allowed-tools: Read, Write, WebFetch, WebSearch, Bash
+allowed-tools: Read, Write, WebFetch, WebSearch, Bash, mcp__tradingview__*
 ---
 
 # /ask-recommendation — Per-ticker or whole-portfolio recommendation
@@ -17,6 +17,8 @@ User input: `$ARGUMENTS` (a single ticker like `BBCA`, or empty for the whole po
       `.claude/skills/ihsg-market-data/SKILL.md`, `.claude/skills/position-sizing/SKILL.md`.
     - Find the latest snapshot in `snapshots/` if available (`ls snapshots/ | sort | tail -1` via
       Bash).
+    - Probe `mcp__tradingview__tv_health_check`. If available, use it as the live source for price,
+      OHLCV, and indicator readings; otherwise fall back to Yahoo / Stockbit per the skill.
 
 2. **Scope**
     - If `$ARGUMENTS` is a single ticker → focused recommendation on that ticker (whether owned or
@@ -31,7 +33,10 @@ User input: `$ARGUMENTS` (a single ticker like `BBCA`, or empty for the whole po
     - Foreign net flow last 5 / 20 trading days
     - Top broker accumulators / distributors (last 5 days)
     - Recent news catalysts (last 14 days)
-    - Technical: support/resistance, RSI, MA20/50/200, volume profile
+    - Technical: support/resistance, RSI, MA20/50/200, volume profile.
+      **Prefer TradingView MCP** when up: `chart_set_symbol("IDX:{TICKER}")` → `chart_set_timeframe("D")`
+      → `data_get_study_values` for RSI/MACD/EMA20/50/200/BB → `data_get_ohlcv {summary:true}`
+      → `data_get_pine_lines` if a levels/pivots indicator is loaded for S/R.
     - Position context (if owned): avg_price, unrealized P&L, distance to stop & target, position
       weight
 

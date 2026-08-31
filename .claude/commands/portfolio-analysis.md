@@ -1,7 +1,7 @@
 ---
 description: Hedge-fund-style IDX portfolio review — profile, evaluate vs market, SELL/HOLD/ADD/WATCH, rebalance, new candidates
 argument-hint: (no args)
-allowed-tools: Read, Write, WebFetch, WebSearch, Bash
+allowed-tools: Read, Write, WebFetch, WebSearch, Bash, mcp__tradingview__*
 ---
 
 # /portfolio-analysis — Full hedge-fund-style portfolio review
@@ -17,6 +17,9 @@ produce monthly.
     - `Read` ALL of these skills: `portfolio-analyst`, `ihsg-screener`, `position-sizing`,
       `dividend-tracker`, `ihsg-market-data`.
     - `Read` the most recent snapshot in `snapshots/`.
+    - Probe `mcp__tradingview__tv_health_check`. If up, prefer TradingView MCP for fresh price &
+      technical readings on each holding (`chart_set_symbol("IDX:{TICKER}")` → `quote_get` →
+      `data_get_study_values`); otherwise fall back to Yahoo per the skill.
 
 2. **Profile the portfolio**
     - Total market value, cost basis, unrealized P&L, YTD dividend received

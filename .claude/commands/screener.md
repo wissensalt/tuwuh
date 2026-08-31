@@ -1,7 +1,7 @@
 ---
 description: Screen IHSG by sector — surface the best stocks by financials, outlook, dividend (≥4%), and fair valuation
 argument-hint: [ SECTOR_KEY|ALL ]
-allowed-tools: Read, Write, WebFetch, WebSearch, Bash
+allowed-tools: Read, Write, WebFetch, WebSearch, Bash, mcp__tradingview__*
 ---
 
 # /screener — Sector-scoped best-in-class screener
@@ -35,6 +35,10 @@ User input: `$ARGUMENTS` — one of the sector keys below, `ALL`, or empty (trea
     - `Read` `portfolio.yaml` to mark already-owned names as `OWNED Nlots` (do NOT exclude them).
     - Confirm `ihsg-stock-list.csv` exists at repo root. If missing, stop and tell the user to add
       it.
+    - Probe `mcp__tradingview__tv_health_check`. When available, use it for the
+      flow/technical block on every passer (RSI, MA20/50/200, MACD, last price, ADTV from OHLCV
+      summary) instead of round-tripping Yahoo for each ticker. This makes screening dramatically
+      faster for `ALL` runs.
 
 2. **Resolve scope**
     - Map ARG to its CSV `Sector` label using the table above. If ARG is unknown, list valid keys
@@ -70,7 +74,9 @@ User input: `$ARGUMENTS` — one of the sector keys below, `ALL`, or empty (trea
       5% of 52w high without breakout justification.
 
 5. **Rank passers** using the skill's scoring blocks (quality / value / dividend / flow), applying
-   the sector-rotation multiplier where relevant.
+   the sector-rotation multiplier where relevant. For the flow/technical sub-score, if TradingView
+   MCP is up, iterate passers with `chart_set_symbol("IDX:{TICKER}")` + `data_get_study_values`
+   (RSI/MACD/EMA) + `quote_get` rather than per-ticker WebFetch.
 
 6. **Trim to the count**
     - Single sector → top 5 (return fewer if fewer pass — do not pad).

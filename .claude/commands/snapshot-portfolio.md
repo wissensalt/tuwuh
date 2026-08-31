@@ -1,7 +1,7 @@
 ---
 description: Capture today's portfolio snapshot (prices, dividends, P&L) and update master portfolio.yaml
 argument-hint: (no args)
-allowed-tools: Read, Write, Edit, WebFetch, WebSearch, Bash
+allowed-tools: Read, Write, Edit, WebFetch, WebSearch, Bash, mcp__tradingview__*
 ---
 
 # /snapshot-portfolio — Daily/weekly snapshot
@@ -20,6 +20,12 @@ live fields.
     - Get today's date from `<env>` (DD-MM-YYYY).
 
 2. **Fetch live data per holding**
+   Probe `mcp__tradingview__tv_health_check` first. If OK, use TradingView MCP for the price /
+   change / volume block: for each holding, `chart_set_symbol("IDX:{TICKER}")` → `quote_get` →
+   `data_get_ohlcv {summary:true}` (52w high/low, 20d avg vol). Dividend yield still comes from
+   Yahoo/Stockbit since TradingView Desktop doesn't expose payout cleanly. If TradingView is down,
+   fall back to Yahoo per `ihsg-market-data`.
+
    For each ticker in `holdings`:
     - `current_price` (latest close)
     - `day_change_pct`

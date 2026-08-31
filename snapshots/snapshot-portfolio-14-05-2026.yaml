@@ -1,0 +1,147 @@
+snapshot_date: "14-05-2026"
+ihsg_close: null
+ihsg_day_change_pct: null
+usd_idr: null
+bi_rate_pct: null
+total_market_value_idr: 1416990000
+total_cost_basis_idr: 1715520000
+total_unrealized_pnl_idr: -298530000
+total_unrealized_pnl_pct: -17.4
+cash_idle_idr: 3600000
+ytd_return_pct: -17.4
+ytd_dividend_idr: 0
+
+holdings:
+  - ticker: BBCA
+    lots: 130
+    avg_price: 7930
+    current_price: 6125
+    day_change_pct: -0.41
+    market_value: 796250000
+    cost_basis: 1030900000
+    unrealized_pnl: -234650000
+    unrealized_pnl_pct: -22.76
+    position_weight_pct: 56.22
+    dividend_yield_pct: null
+    new_dividend: null
+    distance_to_stop_pct: -14.1
+    distance_to_target_pct: null
+
+  - ticker: BBRI
+    lots: 182
+    avg_price: 3990
+    current_price: 3130
+    day_change_pct: -2.80
+    market_value: 569660000
+    cost_basis: 726180000
+    unrealized_pnl: -156520000
+    unrealized_pnl_pct: -21.54
+    position_weight_pct: 40.22
+    dividend_yield_pct: null
+    new_dividend: null
+    distance_to_stop_pct: -12.8
+    distance_to_target_pct: null
+
+  - ticker: BNGA
+    lots: 48
+    avg_price: 1771
+    current_price: 1675
+    day_change_pct: 0.90
+    market_value: 80400000
+    cost_basis: 84912000
+    unrealized_pnl: -4512000
+    unrealized_pnl_pct: -5.31
+    position_weight_pct: 5.68
+    dividend_yield_pct: 8.72
+    new_dividend:
+      cum_date: "28-04-2026"
+      ex_date: "28-04-2026"
+      payment_date: "13-05-2026"
+      per_share: 162
+      total: 777600
+    distance_to_stop_pct: 5.08
+    distance_to_target_pct: null
+
+  - ticker: BRIS
+    lots: 36
+    avg_price: 2260
+    current_price: 1835
+    day_change_pct: null
+    market_value: 66060000
+    cost_basis: 81360000
+    unrealized_pnl: -15300000
+    unrealized_pnl_pct: -18.81
+    position_weight_pct: 4.66
+    dividend_yield_pct: null
+    new_dividend: null
+    distance_to_stop_pct: -9.8
+    distance_to_target_pct: null
+
+  - ticker: ERAA
+    lots: 168
+    avg_price: 434
+    current_price: 406
+    day_change_pct: null
+    market_value: 68208000
+    cost_basis: 72912000
+    unrealized_pnl: -4704000
+    unrealized_pnl_pct: -6.45
+    position_weight_pct: 4.82
+    dividend_yield_pct: null
+    new_dividend: null
+    distance_to_stop_pct: 3.84
+    distance_to_target_pct: null
+
+  - ticker: GOTO
+    lots: 170
+    avg_price: 113
+    current_price: 50
+    day_change_pct: null
+    market_value: 8500000
+    cost_basis: 19210000
+    unrealized_pnl: -10710000
+    unrealized_pnl_pct: -55.75
+    position_weight_pct: 0.60
+    dividend_yield_pct: null
+    new_dividend: null
+    distance_to_stop_pct: 51.0
+    distance_to_target_pct: null
+
+  - ticker: CDIA
+    lots: 53
+    avg_price: 1230
+    current_price: 1000
+    day_change_pct: null
+    market_value: 53000000
+    cost_basis: 65190000
+    unrealized_pnl: -12190000
+    unrealized_pnl_pct: -18.71
+    position_weight_pct: 3.74
+    dividend_yield_pct: null
+    new_dividend: null
+    distance_to_stop_pct: -9.7
+    distance_to_target_pct: null
+
+  - ticker: TAPG
+    lots: 40
+    avg_price: 1485
+    current_price: 1830
+    day_change_pct: null
+    market_value: 73200000
+    cost_basis: 59400000
+    unrealized_pnl: 13800000
+    unrealized_pnl_pct: 23.23
+    position_weight_pct: 5.17
+    dividend_yield_pct: null
+    new_dividend: null
+    distance_to_stop_pct: 36.9
+    distance_to_target_pct: null
+
+alerts:
+  - "GOTO critical: -55.75% from cost, well past stop-loss. User noting exit strategy required."
+  - "BBCA & BBRI underwater: -22.76% and -21.54% respectively. Monitor for recovery or trim decision."
+  - "BNGA dividend payment expected 13-05-2026 (Rp 162/share, total Rp 777,600)."
+  - "Live market data partially unavailable: BBCA/BBRI/BNGA from May 12-13; BRIS/ERAA/CDIA/TAPG from 12-05-2026 (2d old)."
+  - "IHSG index, macro (BI rate, USD/IDR) data not fetched due to source unavailability."
+
+notes: "Snapshot taken 14-05-2026 using latest available data. Remote sources (Yahoo, Stockbit) inaccessible; fallback data from web search for major banks. Strong headwinds across portfolio: net -17.4% YTD, driven by 22% drop in BBCA & BBRI. TAPG only green position (+23%). Dividend captured for BNGA."

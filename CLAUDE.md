@@ -33,6 +33,24 @@ This repository is an AI-powered fund-manager workspace for **Indonesian Stock E
 4. **Macro**: Bank Indonesia (BI rate), `bi.go.id`, `bps.go.id`, USD/IDR via Yahoo (`IDR=X`),
    commodities (Brent `BZ=F`, CPO `KPO=F`, coal Newcastle)
 
+**MCP (live chart state via TradingView Desktop) — preferred when running:**
+
+5. **TradingView MCP** (`mcp__tradingview__*`) — vendored at `tools/tradingview-mcp/` and wired up in
+   `.mcp.json` at the repo root. Use it as the FIRST source for live price, indicator readings
+   (RSI/MACD/EMA/BB), Pine drawings (support/resistance from levels indicators), OHLCV summaries,
+   and screenshots whenever TradingView Desktop is running locally with
+   `--remote-debugging-port=9222`. Probe availability with `mcp__tradingview__tv_health_check`
+   first; if it fails, fall back to Yahoo/Stockbit/IDX web sources above.
+   - **IHSG ticker convention**: TradingView prefixes IDX names with `IDX:` (e.g., `IDX:BBCA`,
+     `IDX:TLKM`, `IDX:ASII`). The IHSG composite index is `IDX:COMPOSITE`. Convert
+     `ihsg-stock-list.csv` codes to TradingView form by prepending `IDX:`.
+   - **Typical workflow**: `tv_health_check` → `chart_set_symbol("IDX:{CODE}")` →
+     `chart_set_timeframe("D")` → `chart_get_state` → `quote_get` → `data_get_study_values` (RSI,
+     MACD, etc.) → `data_get_ohlcv {summary: true}` → `capture_screenshot` if a chart image is
+     useful for the report.
+   - **Caveats**: Requires a paid TradingView subscription, the desktop app open with debug port,
+     and may break on TradingView app updates. Never assume it is available — always health-check.
+
 If a fetch fails, state that openly. Never fabricate prices or numbers.
 
 ## File layout
@@ -44,12 +62,15 @@ tuwuh/
 ├── ihsg-stock-list.csv             # canonical IHSG universe (Code;Company;Date;Shares;Sector)
 ├── portfolio.yaml                  # master portfolio (created by /init-portfolio)
 ├── portfolio.template.yaml         # schema reference
+├── .mcp.json                       # project-scoped MCP servers (TradingView, etc.)
 ├── snapshots/
 │   └── snapshot-portfolio-DD-MM-YYYY.yaml
 ├── reports/
 │   ├── recommendation-{ticker}-DD-MM-YYYY.md
 │   ├── portfolio-analysis-DD-MM-YYYY.md
 │   └── market-analysis-{ticker|all}-DD-MM-YYYY.md
+├── tools/
+│   └── tradingview-mcp/            # vendored MCP server (gitignored node_modules)
 └── .claude/
     ├── commands/                   # slash commands
     │   ├── init-portfolio.md

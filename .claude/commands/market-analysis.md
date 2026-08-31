@@ -1,7 +1,7 @@
 ---
 description: Forward-looking market analysis — what's about to uptrend, why, when, and the best entry price
 argument-hint: [ TICKER ]
-allowed-tools: Read, Write, WebFetch, WebSearch, Bash
+allowed-tools: Read, Write, WebFetch, WebSearch, Bash, mcp__tradingview__*
 ---
 
 # /market-analysis — Early-mover market scan
@@ -17,6 +17,9 @@ enter at a better price.
     - `Read` `CLAUDE.md`.
     - `Read` `.claude/skills/ihsg-market-data/SKILL.md`, `.claude/skills/ihsg-screener/SKILL.md`.
     - `Read` `portfolio.yaml` (to deduplicate already-owned names).
+    - Probe `mcp__tradingview__tv_health_check`. If OK, prefer TradingView MCP for live quotes,
+      OHLCV summaries, indicator readings (RSI/MACD/EMA/BB), and chart screenshots. If not OK,
+      fall back to Yahoo / Stockbit as documented in the skill. Note availability in the report.
 
 2. **Macro & flow setup (whole-market view, always)**
    Fetch & summarize:
@@ -35,7 +38,12 @@ enter at a better price.
     - Cross-reference both signals to surface conviction names.
 
 4. **If `$ARGUMENTS` is a specific ticker**
-   Deep-dive that ticker through all the above lenses. Output:
+   Deep-dive that ticker through all the above lenses. When TradingView MCP is available, run:
+   `chart_set_symbol("IDX:{TICKER}")` → `chart_set_timeframe("D")` → `chart_get_state` →
+   `quote_get` → `data_get_study_values` (read RSI, MACD, EMA20/50/200, BB) →
+   `data_get_ohlcv {summary:true}` → optionally `data_get_pine_lines` for any S/R levels indicator
+   loaded on the chart → `capture_screenshot {region:"chart"}` and embed the path in the report.
+   Output:
     - **What** is it (sector, market cap, business in 1 line)
     - **Why** is it set up to uptrend (3–5 bullets: catalysts, flows, valuation, technical)
     - **When** to expect the move (next 1–4 weeks vs 1–3 months) — tied to a specific catalyst or

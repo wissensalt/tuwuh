@@ -6,3 +6,7 @@ reports/recommendation-*.md
 snapshots/snapshot-portfolio-*.md
 reports/screener-*.md
 reports/market-analysis-*.md
+
+# Third-party MCP servers vendored under tools/
+tools/tradingview-mcp/node_modules/
+tools/.tradingview-mcp-broken/
